@@ -3,6 +3,9 @@ import path from 'path'
 
 
 async function* generateMessages() {
+	
+	// First message to analyze the structure and find relevant files
+	// Structured output into file tree with tool
 	yield createUserMessage(`
 		What files use authentication in this directory?
 		Go through all the files and folders.
@@ -10,6 +13,7 @@ async function* generateMessages() {
 		Only output the file tree.
 	`)
 
+	// Convert from JWT to PASETO
 	yield createUserMessage('Going through each of these files, I want you to replace the use of JWT with PASETO')
 }
 
@@ -37,7 +41,7 @@ for await (const message of messages) {
 	} else if (message.type === 'assistant') {
 		// An assistant message contains the assistants text replies
 		// or tool uses
-		if (message.message.content[0].type === "text") console.log('Assistant:', message.message.content[0].text)
+		if (message.message.content[0].type === "text") console.log(message.message.content[0].text)
 	} else if (message.type === 'result' && message.subtype === 'success') {
 		// A result message contains the last message of the assistant
 		console.log('Files using authentication:', message.result)
