@@ -32,15 +32,19 @@ The script will:
 ## Project Structure
 
 ```
-authentication-project/
+auth-migrate-with-output-tools/
 ├── execute-migration.ts      # Main migration script using Amp SDK
 ├── toolbox/
 │   └── format_file_tree.ts   # Custom Amp tool for formatting file trees
-└── src/                      # Sample app with JWT auth (to be migrated)
-    ├── services/
-    │   └── authService.ts
-    ├── routes/
-    │   └── auth.ts
-    └── index.ts
+├── src/                      # Sample app with JWT auth (to be migrated)
+│   ├── services/
+│   │   └── authService.ts
+│   ├── routes/
+│   │   └── auth.ts
+│   └── index.ts
+├── .env.example              # Environment configuration template
+├── package.json              # Dependencies and scripts
+├── tsconfig.json             # TypeScript configuration
+└── settings.json             # Additional settings
 ```
 
